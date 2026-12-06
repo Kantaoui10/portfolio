@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nabta Sahara · نبتة الصحراء — Étude de cas</title>
+<meta name="description" content="Nabta Sahara: plateforme d'irrigation intelligente pour le Sahara marocain. Angular, Spring Boot, MySQL. FR / EN / AR.">
+<meta name="theme-color" content="#08100d">
+<style>
+:root{
+  --bg:#0d1211; --bg2:#151c1b; --card:#151c1b; --line:#27322f;
+  --text:#eef3f2; --muted:#a1adab; --accent:#45d3b4; --accent-ink:#06211b; --sand:#e2b85a;
+  --shadow:0 30px 80px -30px rgba(0,0,0,.7);
+  --serif:"Source Serif 4","Iowan Old Style",Georgia,"Times New Roman",serif;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+[data-theme="light"]{
+  --bg:#f6f8f7; --bg2:#eef3f1; --card:#ffffff; --line:#dbe3e1;
+  --text:#111a18; --muted:#51605d; --accent:#0a7c68; --accent-ink:#ffffff; --sand:#a8741a;
+  --shadow:0 30px 70px -35px rgba(20,40,30,.35);
+}
+[dir="rtl"]{ --serif:"Noto Naskh Arabic","Amiri",Georgia,serif; --sans:"Noto Sans Arabic",Tahoma,system-ui,sans-serif; }
+*{box-sizing:border-box} html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{width:min(1160px,calc(100% - 40px));margin-inline:auto}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;inset-inline-start:-999px;top:8px;background:var(--accent);color:var(--accent-ink);padding:8px 14px;border-radius:8px;z-index:100}
+.skip:focus{inset-inline-start:12px}
+
+/* nav */
+header.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:18px;height:68px}
+.brand{font-family:var(--serif);font-weight:700;font-size:19px;text-decoration:none;display:flex;gap:10px;align-items:center}
+.brand i{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 22%,transparent)}
+.nav nav{display:flex;gap:4px;margin-inline-start:auto;flex-wrap:wrap}
+.nav nav a{padding:8px 12px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:14px;font-weight:500}
+.nav nav a:hover{color:var(--text);background:var(--bg2)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--bg2)}
+.seg button{border:0;background:transparent;color:var(--muted);font:600 12.5px var(--sans);padding:6px 11px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.iconbtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--text);cursor:pointer;display:grid;place-items:center}
+@media(max-width:860px){.nav nav{display:none}.nav .wrap{justify-content:space-between}.brand{margin-inline-end:auto}}
+
+/* hero */
+.hero{position:relative;padding:72px 0 40px;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto -10%;height:120%;z-index:-1;
+  background:radial-gradient(60% 50% at 78% 18%,color-mix(in srgb,var(--accent) 24%,transparent),transparent 70%),
+             radial-gradient(40% 40% at 8% 70%,color-mix(in srgb,var(--sand) 16%,transparent),transparent 70%)}
+.dunes{position:absolute;inset-inline:0;bottom:0;width:100%;height:140px;z-index:-1;opacity:.5}
+.eyebrow{display:inline-flex;gap:10px;align-items:center;padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:12.5px;color:var(--muted);background:var(--bg2);letter-spacing:.02em}
+.eyebrow b{color:var(--accent);font-weight:600}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 60%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(44px,7vw,92px);line-height:1.02;margin:22px 0 6px;letter-spacing:-.02em}
+h1 .ar{display:block;font-size:.5em;color:var(--accent);font-weight:600;margin-top:6px}
+.lead{max-width:62ch;font-size:clamp(17px,2vw,21px);color:var(--muted);margin:18px 0 28px}
+.lead b{color:var(--text);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 20px;border-radius:12px;font:600 15px var(--sans);text-decoration:none;border:1px solid var(--line);background:var(--bg2);color:var(--text);cursor:pointer;transition:transform .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{padding:5px 12px;border-radius:999px;border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--muted);background:var(--bg2)}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.frame{border-radius:16px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);overflow:hidden;transform:perspective(1400px) rotateY(-6deg) rotateX(2deg);transition:transform .6s}
+[dir="rtl"] .frame{transform:perspective(1400px) rotateY(6deg) rotateX(2deg)}
+.frame:hover{transform:none}
+.frame .bar{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--bg2)}
+.frame .bar i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+@media(max-width:960px){.hero-grid{grid-template-columns:1fr}.frame{transform:none!important}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin:34px 0 0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--line)}
+.stat{background:var(--card);padding:22px 24px}
+.stat b{display:block;font-family:var(--serif);font-size:clamp(30px,4vw,44px);line-height:1;color:var(--accent)}
+.stat span{font-size:13.5px;color:var(--muted)}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+section{padding:84px 0}
+section.alt{background:var(--bg2)}
+.kicker{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h2{font-family:var(--serif);font-size:clamp(30px,4.4vw,50px);line-height:1.12;margin:10px 0 14px;letter-spacing:-.01em}
+.sub{max-width:68ch;color:var(--muted);font-size:17px;margin:0 0 36px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+.card h3{margin:0 0 8px;font-size:18px;font-family:var(--serif)}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.feat{transition:transform .25s,border-color .25s}
+.feat:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
+.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);margin-bottom:14px}
+.ico svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:1.1fr 1fr;gap:0;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--card);box-shadow:var(--shadow)}
+.calc .in{padding:30px;display:grid;gap:20px}
+.calc .out{padding:30px;background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 22%,var(--card)),var(--card));display:flex;flex-direction:column;justify-content:center;gap:8px;border-inline-start:1px solid var(--line)}
+.field label{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:8px}
+.field label output{color:var(--accent);font-variant-numeric:tabular-nums}
+.field input[type=number],.field select{width:100%;height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--text);font:500 15px var(--sans)}
+.field input[type=range]{width:100%;accent-color:var(--accent)}
+.big{font-family:var(--serif);font-size:clamp(40px,6vw,68px);line-height:1;font-weight:700;font-variant-numeric:tabular-nums}
+.big small{font-size:.32em;font-weight:500;color:var(--muted);margin-inline-start:8px}
+.formula{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(--muted);direction:ltr;text-align:start;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px}
+.mini{display:flex;gap:22px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+.mini b{color:var(--text);font-variant-numeric:tabular-nums}
+.note{font-size:12.5px;color:var(--muted);margin-top:10px}
+@media(max-width:860px){.calc{grid-template-columns:1fr}.calc .out{border-inline-start:0;border-top:1px solid var(--line)}}
+
+/* gallery */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tabs button{padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--muted);font:600 14px var(--sans);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.shot{border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:var(--card)}
+.shot img{width:100%;height:auto;cursor:zoom-in}
+.shot.mobile{max-width:340px;margin-inline:auto}
+.caption{margin:14px 2px 0;color:var(--muted);font-size:15px;max-width:80ch}
+.demo{display:inline-block;margin-top:8px;font-size:12.5px;color:var(--sand)}
+dialog{border:0;padding:0;background:transparent;max-width:min(1400px,96vw)}
+dialog::backdrop{background:rgba(0,0,0,.82)}
+dialog img{border-radius:12px;max-height:92vh;width:auto;margin:auto}
+
+/* under the hood */
+.arch{display:block;width:100%;height:auto}
+.arch text{font-family:var(--sans);fill:var(--text)}
+.arch .box{fill:var(--card);stroke:var(--line)}
+.arch .acc{stroke:var(--accent);fill:color-mix(in srgb,var(--accent) 10%,var(--card))}
+.arch .ln{stroke:var(--accent);stroke-width:1.6;fill:none;stroke-dasharray:5 5;animation:dash 1.6s linear infinite}
+[dir="rtl"] .arch .ln{animation-direction:reverse}
+@keyframes dash{to{stroke-dashoffset:-20}}
+.arch .sm{font-size:12px;fill:var(--muted)}
+ul.checks{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+ul.checks li{position:relative;padding-inline-start:22px;color:var(--muted);font-size:15px}
+ul.checks li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+ul.checks b{color:var(--text)}
+.honest{border:1px dashed color-mix(in srgb,var(--sand) 60%,var(--line));background:color-mix(in srgb,var(--sand) 7%,var(--card));border-radius:18px;padding:26px}
+.honest h3{color:var(--sand);margin:0 0 10px;font-family:var(--serif)}
+.honest ul{margin:0;padding-inline-start:20px;color:var(--muted);display:grid;gap:8px}
+
+/* roadmap */
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.road .step{position:relative;padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.road .step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--bg2);border:1px solid var(--line);font-weight:700;font-size:13px;margin-bottom:12px}
+.road .done::before{content:"✓";background:var(--accent);color:var(--accent-ink);border:0}
+.road h3{margin:0 0 6px;font-size:16px}.road p{margin:0;color:var(--muted);font-size:14px}
+@media(max-width:960px){.road{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.road{grid-template-columns:1fr}}
+
+.final{text-align:center;padding:96px 0}
+.final h2{max-width:20ch;margin-inline:auto}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Aller au contenu</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><i></i>Nabta Sahara</a>
+    <nav aria-label="Sections">
+      <a href="#features" data-i18n="nav_features">Fonctionnalités</a>
+      <a href="#calc" data-i18n="nav_calc">Calcul</a>
+      <a href="#screens" data-i18n="nav_screens">Captures</a>
+      <a href="#hood" data-i18n="nav_hood">Sous le capot</a>
+      <a href="#next" data-i18n="nav_next">Suite</a>
+    </nav>
+    <div class="seg" role="group" aria-label="Language">
+      <button type="button" data-lang="fr">FR</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="ar">AR</button>
+    </div>
+    <button class="iconbtn" id="theme" type="button" aria-label="Theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18" fill="currentColor"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+<!-- HERO -->
+<div class="hero" id="top">
+  <svg class="dunes" viewBox="0 0 1200 140" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 90 Q150 30 300 85 T600 80 T900 90 T1200 60 V140 H0Z" fill="currentColor" style="color:color-mix(in srgb,var(--sand) 18%,transparent)"/>
+    <path d="M0 115 Q200 70 400 112 T800 108 T1200 100 V140 H0Z" fill="currentColor" style="color:color-mix(in srgb,var(--accent) 12%,transparent)"/>
+  </svg>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><span class="pulse"></span><span data-i18n="eyebrow">Étude de cas · Projet personnel</span> · <b data-i18n="status">En développement</b></span>
+      <h1>Nabta Sahara<span class="ar" lang="ar">نبتة الصحراء</span></h1>
+      <p class="lead" data-i18n-html="lead">Une plateforme d'irrigation intelligente pour le Sahara marocain: <b>combien d'eau, quand, et avec quelle marge de quota</b>, calculé à partir de la météo réelle et de vos parcelles.</p>
+      <div class="cta">
+        <a class="btn primary" href="#calc" data-i18n="cta_try">Essayer le calcul</a>
+        <a class="btn" href="https://github.com/Kantaoui10/nabta-sahara-frontend" target="_blank" rel="noopener">GitHub · Frontend ↗</a>
+        <a class="btn" href="https://github.com/Kantaoui10/nabta-sahara-backend" target="_blank" rel="noopener">GitHub · Backend ↗</a>
+      </div>
+      <div class="tags"><span class="tag">Angular 22</span><span class="tag">Spring Boot 4</span><span class="tag">Java 21</span><span class="tag">MySQL</span><span class="tag">Leaflet</span><span class="tag">FAO-56</span><span class="tag">AR · FR · EN</span></div>
+    </div>
+    <div class="frame rv">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <img src="nabta-assets/dashboard.webp" width="1440" height="930" alt="" data-alt="alt_dash" fetchpriority="high">
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><b data-count="3">3</b><span data-i18n="st_lang">langues, dont l'arabe en RTL</span></div>
+      <div class="stat"><b data-count="7">7</b><span data-i18n="st_cities">villes du Sahara couvertes</span></div>
+      <div class="stat"><b data-count="99">99</b><span data-i18n="st_tests">tests automatisés côté Angular</span></div>
+      <div class="stat"><b data-count="4">4</b><span data-i18n="st_roles">niveaux d'accès (propriétaire, ouvrier, technicien, admin)</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section>
+  <div class="wrap two">
+    <div class="rv">
+      <div class="kicker" data-i18n="p_kicker">Le point de départ</div>
+      <h2 data-i18n="p_title">Dans le désert, chaque litre compte.</h2>
+      <p class="sub" data-i18n="p_text">À Es-Smara et dans les provinces du Sud, l'eau vient de puits, de réseaux ou de barrages, souvent avec un quota. Irriguer "à l'œil" gaspille de l'eau ou abîme la culture. Nabta Sahara transforme la météo et les caractéristiques de chaque parcelle en une quantité d'eau claire, et suit la consommation face au quota.</p>
+    </div>
+    <div class="card rv">
+      <h3 data-i18n="a_title">Mon approche</h3>
+      <ul class="checks">
+        <li data-i18n-html="a1"><b>Des chiffres explicables.</b> Chaque besoin en eau montre sa formule et ses paramètres.</li>
+        <li data-i18n-html="a2"><b>Zéro donnée inventée.</b> Pas de faux capteurs ni d'"eau économisée" fictive.</li>
+        <li data-i18n-html="a3"><b>Sécurité d'abord.</b> Sessions hachées, droits vérifiés côté serveur, vie privée protégée.</li>
+        <li data-i18n-html="a4"><b>Pensé pour le terrain.</b> Interface en arabe, français et anglais, utilisable sur téléphone.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="alt" id="features">
+  <div class="wrap">
+    <div class="kicker" data-i18n="f_kicker">Ce que fait la plateforme</div>
+    <h2 data-i18n="f_title">De la météo au litre près.</h2>
+    <p class="sub" data-i18n="f_sub">Des fonctionnalités construites une par une, chacune testée et reliée à de vraies données.</p>
+    <div class="grid">
+      <article class="card feat rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.2 6 10.5A6 6 0 0 1 6 13.5C6 9.2 12 3 12 3Z"/></svg></div><h3 data-i18n="f1_t">Besoin en eau (FAO-56)</h3><p data-i18n="f1_d">ET₀ de la météo × coefficient cultural (Kc) × surface ÷ efficacité du système. Durée d'arrosage estimée avec le débit.</p></article>
+      <article class="card feat rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6"/></svg></div><h3 data-i18n="f2_t">Quota d'eau et alertes</h3><p data-i18n="f2_d">Quota mensuel par source (puits, réseau, barrage), consommation du journal d'irrigation, alerte à 85 % puis à 100 %, une seule fois par mois.</p></article>
+      <article class="card feat rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2ZM9 4v14M15 6v14"/></svg></div><h3 data-i18n="f3_t">Parcelles sur carte</h3><p data-i18n="f3_d">Dessin du contour sur imagerie satellite (Leaflet); la surface est calculée automatiquement.</p></article>
+      <article class="card feat rv"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.4 2.7-6 6-6s6 2.6 6 6M16 5.5a3 3 0 0 1 0 5.5M18 14.5c1.9.8 3 2.6 3 5.5"/></svg></div><h3 data-i18n="f4_t">Équipe par parcelle</h3><p data-i18n="f4_d">Invitez un ouvrier ou un technicien avec un code à usage unique (48 h). Les droits valent pour cette parcelle seulement.</p></article>
+      <article class="card feat rv"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18"/></svg></div><h3 data-i18n="f5_t">Tableau régional anonyme</h3><p data-i18n="f5_d">Chiffres agrégés par ville, en lecture seule. Une ville avec moins de 3 agriculteurs n'apparaît pas: personne ne peut être identifié.</p></article>
+      <article class="card feat rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.4 3.2 8 8 9 4.8-1 8-4.6 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div><h3 data-i18n="f6_t">Administration</h3><p data-i18n="f6_d">Rôle admin défini par e-mail dans la configuration serveur; désactivation de comptes sans suppression de données.</p></article>
+      <article class="card feat rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/></svg></div><h3 data-i18n="f7_t">Assistant IA local</h3><p data-i18n="f7_d">Un assistant exécuté en local (Ollama), sans envoyer vos données à un service externe.</p></article>
+      <article class="card feat rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 17V9a6 6 0 0 1 12 0v8l2 2H4l2-2ZM10 21h4"/></svg></div><h3 data-i18n="f8_t">Notifications intégrées</h3><p data-i18n="f8_d">Cloche avec alertes de quota, de chaleur et d'irrigation, traduites dans la langue choisie.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section id="calc">
+  <div class="wrap">
+    <div class="kicker" data-i18n="c_kicker">Essayez-le</div>
+    <h2 data-i18n="c_title">Le calcul de l'application, en direct.</h2>
+    <p class="sub" data-i18n="c_sub">C'est la même formule que celle du serveur. Changez les valeurs et voyez le besoin quotidien.</p>
+    <div class="calc rv">
+      <div class="in">
+        <div class="field"><label for="area"><span data-i18n="c_area">Surface (m²)</span></label><input id="area" type="number" min="1" step="100" value="10000" inputmode="decimal"></div>
+        <div class="field"><label for="et0"><span data-i18n="c_et0">Évapotranspiration de référence ET₀ (mm/jour)</span><output id="et0o">6.0</output></label><input id="et0" type="range" min="1" max="12" step="0.1" value="6"></div>
+        <div class="field"><label for="kc"><span data-i18n="c_kc">Coefficient cultural Kc</span><output id="kco">0.95</output></label><input id="kc" type="range" min="0.3" max="1.3" step="0.01" value="0.95"></div>
+        <div class="field"><label for="sys"><span data-i18n="c_sys">Système d'irrigation</span></label>
+          <select id="sys"><option value="0.9" data-i18n="sys_drip">Goutte-à-goutte (0,90)</option><option value="0.75" data-i18n="sys_spr">Aspersion (0,75)</option><option value="0.6" data-i18n="sys_sur">Gravitaire (0,60)</option></select></div>
+        <div class="field"><label for="flow"><span data-i18n="c_flow">Débit du système (L/h, optionnel)</span></label><input id="flow" type="number" min="0" step="100" value="6000" inputmode="decimal"></div>
+      </div>
+      <div class="out" aria-live="polite">
+        <span class="kicker" data-i18n="c_out">Besoin estimé</span>
+        <div class="big"><span id="liters">0</span><small data-i18n="c_unit">L / jour</small></div>
+        <div class="mini"><span><b id="m3">0</b> m³</span><span id="dur"></span></div>
+        <div class="formula">liters = area × ET₀ × Kc ÷ efficiency</div>
+        <p class="note" data-i18n="c_note">Exemple pédagogique avec des valeurs libres. Les Kc réels dépendent de la culture et de son stade, et doivent être validés par un agronome.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCREENS -->
+<section class="alt" id="screens">
+  <div class="wrap">
+    <div class="kicker" data-i18n="s_kicker">L'application</div>
+    <h2 data-i18n="s_title">Vue d'ensemble, en images.</h2>
+    <div class="tabs" role="tablist" aria-label="Screens">
+      <button role="tab" aria-selected="true" data-shot="dashboard" data-i18n="t_dash">Tableau de bord</button>
+      <button role="tab" aria-selected="false" data-shot="irrigation" data-i18n="t_irr">Irrigation</button>
+      <button role="tab" aria-selected="false" data-shot="plots" data-i18n="t_plots">Parcelles</button>
+      <button role="tab" aria-selected="false" data-shot="regional" data-i18n="t_reg">Régional</button>
+      <button role="tab" aria-selected="false" data-shot="arabic" data-i18n="t_ar">Arabe (RTL)</button>
+      <button role="tab" aria-selected="false" data-shot="mobile" data-i18n="t_mob">Mobile</button>
+    </div>
+    <figure style="margin:0">
+      <div class="shot" id="shotbox"><img id="shotimg" src="nabta-assets/dashboard.webp" width="1440" height="930" alt=""></div>
+      <figcaption class="caption" id="shotcap"></figcaption>
+      <span class="demo" data-i18n="s_demo">Captures réalisées avec des données de démonstration.</span>
+    </figure>
+  </div>
+</section>
+
+<!-- UNDER THE HOOD -->
+<section id="hood">
+  <div class="wrap">
+    <div class="kicker" data-i18n="h_kicker">Sous le capot</div>
+    <h2 data-i18n="h_title">Ingénierie, pas seulement interface.</h2>
+    <p class="sub" data-i18n="h_sub">Une architecture simple, des règles d'accès testées et des choix de sécurité explicites.</p>
+    <div class="two">
+      <div class="card rv">
+        <svg class="arch" viewBox="0 0 560 330" role="img" aria-label="Architecture">
+          <rect class="box acc" x="20" y="130" width="140" height="70" rx="14"/><text x="90" y="160" text-anchor="middle" font-weight="700" font-size="15">Angular 22</text><text class="sm" x="90" y="180" text-anchor="middle">signals · ngx-translate</text>
+          <rect class="box acc" x="210" y="130" width="140" height="70" rx="14"/><text x="280" y="160" text-anchor="middle" font-weight="700" font-size="15">Spring Boot 4</text><text class="sm" x="280" y="180" text-anchor="middle">REST · JPA · Java 21</text>
+          <rect class="box" x="400" y="130" width="140" height="70" rx="14"/><text x="470" y="160" text-anchor="middle" font-weight="700" font-size="15">MySQL</text><text class="sm" x="470" y="180" text-anchor="middle">sessions hachées</text>
+          <rect class="box" x="20" y="20" width="140" height="56" rx="14"/><text x="90" y="46" text-anchor="middle" font-weight="600" font-size="14">Leaflet + Esri</text><text class="sm" x="90" y="64" text-anchor="middle">carte satellite</text>
+          <rect class="box" x="210" y="250" width="140" height="56" rx="14"/><text x="280" y="276" text-anchor="middle" font-weight="600" font-size="14">Ollama</text><text class="sm" x="280" y="294" text-anchor="middle">assistant local</text>
+          <rect class="box" x="400" y="250" width="140" height="56" rx="14"/><text x="470" y="276" text-anchor="middle" font-weight="600" font-size="14">SMTP</text><text class="sm" x="470" y="294" text-anchor="middle">réinit. mot de passe</text>
+          <path class="ln" d="M160 165H210"/><path class="ln" d="M350 165H400"/><path class="ln" d="M90 76V130"/><path class="ln" d="M280 200V250"/><path class="ln" d="M470 200V250" style="display:none"/>
+        </svg>
+      </div>
+      <div class="card rv">
+        <ul class="checks">
+          <li data-i18n-html="h1"><b>Sessions en base, hachées (SHA-256)</b>: elles survivent aux redémarrages et une fuite ne donne aucun jeton utilisable.</li>
+          <li data-i18n-html="h2"><b>Pas d'usurpation:</b> l'identité envoyée doit correspondre au propriétaire du jeton, sinon 403.</li>
+          <li data-i18n-html="h3"><b>Droits par parcelle:</b> une parcelle non visible renvoie 404, ce qui ne révèle même pas son existence.</li>
+          <li data-i18n-html="h4"><b>Codes d'invitation:</b> 8 caractères, stockés hachés, 48 h, usage unique, essais limités.</li>
+          <li data-i18n-html="h5"><b>Vie privée:</b> agrégation avec seuil de 3 agriculteurs minimum, appliquée aussi aux totaux.</li>
+          <li data-i18n-html="h6"><b>Secrets hors du dépôt:</b> mots de passe et e-mail admin dans un fichier local non versionné.</li>
+          <li data-i18n-html="h7"><b>Tests:</b> 99 tests Angular, et des tests unitaires Java pour les droits, l'estimation d'eau, les quotas, les codes et l'agrégation.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="honest rv" style="margin-top:28px">
+      <h3 data-i18n="o_title">Ce que je ne prétends pas</h3>
+      <ul>
+        <li data-i18n="o1">Les coefficients Kc sont des références FAO-56 génériques: ils doivent être validés par un agronome pour les variétés locales.</li>
+        <li data-i18n="o2">L'ET₀ vient de prévisions météo, pas d'un capteur au champ.</li>
+        <li data-i18n="o3">Le projet est en développement; ce n'est pas encore un produit en production.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- NEXT -->
+<section class="alt" id="next">
+  <div class="wrap">
+    <div class="kicker" data-i18n="n_kicker">Feuille de route</div>
+    <h2 data-i18n="n_title">Ce qui est fait, ce qui vient.</h2>
+    <div class="road">
+      <div class="step done rv"><h3 data-i18n="n1_t">Eau fiable</h3><p data-i18n="n1_d">Calcul ET₀ × Kc, durée d'arrosage, historique.</p></div>
+      <div class="step done rv"><h3 data-i18n="n2_t">Quotas et carte</h3><p data-i18n="n2_d">Alertes de quota, dessin des parcelles.</p></div>
+      <div class="step done rv"><h3 data-i18n="n3_t">Équipe et région</h3><p data-i18n="n3_d">Invitations, rôles, tableau régional, admin.</p></div>
+      <div class="step rv"><h3 data-i18n="n4_t">Prochainement</h3><p data-i18n="n4_d">Notifications e-mail et WhatsApp, validation agronomique des Kc.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap rv">
+    <h2 data-i18n="z_title">Construisons quelque chose ensemble.</h2>
+    <p class="sub" style="margin-inline:auto" data-i18n="z_sub">Le code est public. Je suis ouvert aux opportunités en développement logiciel.</p>
+    <div class="cta" style="justify-content:center">
+      <a class="btn primary" href="./#contact" data-i18n="z_contact">Me contacter</a>
+      <a class="btn" href="https://github.com/Kantaoui10" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn" href="./" data-i18n="z_back">← Retour au portfolio</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Kentaoui Kantaoui</span><span data-i18n="foot">Nabta Sahara · étude de cas</span></div></footer>
+
+<dialog id="lb"><img id="lbimg" alt=""></dialog>
+
+<script>
+const T = {
+fr:{skip:"Aller au contenu",nav_features:"Fonctionnalités",nav_calc:"Calcul",nav_screens:"Captures",nav_hood:"Sous le capot",nav_next:"Suite",
+eyebrow:"Étude de cas · Projet personnel",status:"En développement",
+lead:"Une plateforme d'irrigation intelligente pour le Sahara marocain: <b>combien d'eau, quand, et avec quelle marge de quota</b>, calculé à partir de la météo réelle et de vos parcelles.",
+cta_try:"Essayer le calcul",st_lang:"langues, dont l'arabe en RTL",st_cities:"villes du Sahara couvertes",st_tests:"tests automatisés côté Angular",st_roles:"niveaux d'accès (propriétaire, ouvrier, technicien, admin)",
+p_kicker:"Le point de départ",p_title:"Dans le désert, chaque litre compte.",p_text:"À Es-Smara et dans les provinces du Sud, l'eau vient de puits, de réseaux ou de barrages, souvent avec un quota. Irriguer « à l'œil » gaspille de l'eau ou abîme la culture. Nabta Sahara transforme la météo et les caractéristiques de chaque parcelle en une quantité d'eau claire, et suit la consommation face au quota.",
+a_title:"Mon approche",a1:"<b>Des chiffres explicables.</b> Chaque besoin en eau montre sa formule et ses paramètres.",a2:"<b>Zéro donnée inventée.</b> Pas de faux capteurs ni d'« eau économisée » fictive.",a3:"<b>Sécurité d'abord.</b> Sessions hachées, droits vérifiés côté serveur, vie privée protégée.",a4:"<b>Pensé pour le terrain.</b> Interface en arabe, français et anglais, utilisable sur téléphone.",
+f_kicker:"Ce que fait la plateforme",f_title:"De la météo au litre près.",f_sub:"Des fonctionnalités construites une par une, chacune reliée à de vraies données.",
+f1_t:"Besoin en eau (FAO-56)",f1_d:"ET₀ de la météo × coefficient cultural (Kc) × surface ÷ efficacité du système. Durée d'arrosage estimée avec le débit.",
+f2_t:"Quota d'eau et alertes",f2_d:"Quota mensuel par source (puits, réseau, barrage), consommation du journal d'irrigation, alerte à 85 % puis à 100 %, une seule fois par mois.",
+f3_t:"Parcelles sur carte",f3_d:"Dessin du contour sur imagerie satellite (Leaflet); la surface est calculée automatiquement.",
+f4_t:"Équipe par parcelle",f4_d:"Invitez un ouvrier ou un technicien avec un code à usage unique (48 h). Les droits valent pour cette parcelle seulement.",
+f5_t:"Tableau régional anonyme",f5_d:"Chiffres agrégés par ville, en lecture seule. Une ville avec moins de 3 agriculteurs n'apparaît pas: personne ne peut être identifié.",
+f6_t:"Administration",f6_d:"Rôle admin défini par e-mail dans la configuration serveur; désactivation de comptes sans suppression de données.",
+f7_t:"Assistant IA local",f7_d:"Un assistant exécuté en local (Ollama), sans envoyer vos données à un service externe.",
+f8_t:"Notifications intégrées",f8_d:"Cloche avec alertes de quota, de chaleur et d'irrigation, traduites dans la langue choisie.",
+c_kicker:"Essayez-le",c_title:"Le calcul de l'application, en direct.",c_sub:"C'est la même formule que celle du serveur. Changez les valeurs et voyez le besoin quotidien.",
+c_area:"Surface (m²)",c_et0:"Évapotranspiration de référence ET₀ (mm/jour)",c_kc:"Coefficient cultural Kc",c_sys:"Système d'irrigation",sys_drip:"Goutte-à-goutte (0,90)",sys_spr:"Aspersion (0,75)",sys_sur:"Gravitaire (0,60)",c_flow:"Débit du système (L/h, optionnel)",
+c_out:"Besoin estimé",c_unit:"L / jour",c_note:"Exemple pédagogique avec des valeurs libres. Les Kc réels dépendent de la culture et de son stade, et doivent être validés par un agronome.",dur_t:"Durée d'arrosage ≈",
+s_kicker:"L'application",s_title:"Vue d'ensemble, en images.",t_dash:"Tableau de bord",t_irr:"Irrigation",t_plots:"Parcelles",t_reg:"Régional",t_ar:"Arabe (RTL)",t_mob:"Mobile",s_demo:"Captures réalisées avec des données de démonstration.",
+cap_dashboard:"Le tableau de bord: eau du jour, météo, consommation, état des parcelles et recommandations.",cap_irrigation:"Le calcul est expliqué: ET₀, Kc, surface et efficacité mènent au besoin net et à la durée d'arrosage.",cap_plots:"Les parcelles, avec filtres par culture, tri par besoin en eau et rejoindre une parcelle avec un code.",cap_regional:"Le tableau régional: agrégé, anonyme, en lecture seule, avec seuil de 3 agriculteurs.",cap_arabic:"Le même tableau de bord en arabe, avec une vraie mise en page de droite à gauche.",cap_mobile:"Version mobile, avec navigation par onglets en bas.",
+alt_dash:"Tableau de bord de Nabta Sahara",alt_dashboard:"Tableau de bord de Nabta Sahara",alt_irrigation:"Page irrigation avec le calcul détaillé",alt_plots:"Liste des parcelles",alt_regional:"Tableau régional anonyme",alt_arabic:"Tableau de bord en arabe",alt_mobile:"Version mobile",
+h_kicker:"Sous le capot",h_title:"Ingénierie, pas seulement interface.",h_sub:"Une architecture simple, des règles d'accès testées et des choix de sécurité explicites.",
+h1:"<b>Sessions en base, hachées (SHA-256)</b>: elles survivent aux redémarrages et une fuite ne donne aucun jeton utilisable.",h2:"<b>Pas d'usurpation:</b> l'identité envoyée doit correspondre au propriétaire du jeton, sinon 403.",h3:"<b>Droits par parcelle:</b> une parcelle non visible renvoie 404, ce qui ne révèle même pas son existence.",h4:"<b>Codes d'invitation:</b> 8 caractères, stockés hachés, 48 h, usage unique, essais limités.",h5:"<b>Vie privée:</b> agrégation avec seuil de 3 agriculteurs minimum, appliquée aussi aux totaux.",h6:"<b>Secrets hors du dépôt:</b> mots de passe et e-mail admin dans un fichier local non versionné.",h7:"<b>Tests:</b> 99 tests Angular, et des tests unitaires Java pour les droits, l'estimation d'eau, les quotas, les codes et l'agrégation.",
+o_title:"Ce que je ne prétends pas",o1:"Les coefficients Kc sont des références FAO-56 génériques: ils doivent être validés par un agronome pour les variétés locales.",o2:"L'ET₀ vient de prévisions météo, pas d'un capteur au champ.",o3:"Le projet est en développement; ce n'est pas encore un produit en production.",
+n_kicker:"Feuille de route",n_title:"Ce qui est fait, ce qui vient.",n1_t:"Eau fiable",n1_d:"Calcul ET₀ × Kc, durée d'arrosage, historique.",n2_t:"Quotas et carte",n2_d:"Alertes de quota, dessin des parcelles.",n3_t:"Équipe et région",n3_d:"Invitations, rôles, tableau régional, admin.",n4_t:"Prochainement",n4_d:"Notifications e-mail et WhatsApp, validation agronomique des Kc.",
+z_title:"Construisons quelque chose ensemble.",z_sub:"Le code est public. Je suis ouvert aux opportunités en développement logiciel.",z_contact:"Me contacter",z_back:"← Retour au portfolio",foot:"Nabta Sahara · étude de cas"},
+
+en:{skip:"Skip to content",nav_features:"Features",nav_calc:"Calculator",nav_screens:"Screens",nav_hood:"Under the hood",nav_next:"Next",
+eyebrow:"Case study · Personal project",status:"In development",
+lead:"A smart irrigation platform for Morocco's Sahara: <b>how much water, when, and how much quota is left</b>, computed from real weather and your own plots.",
+cta_try:"Try the calculation",st_lang:"languages, including right-to-left Arabic",st_cities:"Saharan cities covered",st_tests:"automated tests on the Angular side",st_roles:"access levels (owner, worker, technician, admin)",
+p_kicker:"The starting point",p_title:"In the desert, every litre counts.",p_text:"In Es-Smara and the southern provinces, water comes from wells, networks or dams, often under a quota. Irrigating by eye wastes water or hurts the crop. Nabta Sahara turns the weather and each plot's characteristics into a clear amount of water, and tracks consumption against the quota.",
+a_title:"My approach",a1:"<b>Explainable numbers.</b> Every water need shows its formula and inputs.",a2:"<b>No invented data.</b> No fake sensors and no made-up \"water saved\".",a3:"<b>Security first.</b> Hashed sessions, rights checked on the server, privacy protected.",a4:"<b>Built for the field.</b> Arabic, French and English, usable on a phone.",
+f_kicker:"What the platform does",f_title:"From weather to the exact litre.",f_sub:"Features built one at a time, each tied to real data.",
+f1_t:"Water need (FAO-56)",f1_d:"Weather ET₀ × crop coefficient (Kc) × area ÷ system efficiency. Irrigation time estimated from the flow rate.",
+f2_t:"Water quota and alerts",f2_d:"Monthly quota per source (well, network, dam), consumption from the irrigation log, alerts at 85% and 100%, once a month.",
+f3_t:"Plots on a map",f3_d:"Draw the boundary on satellite imagery (Leaflet); the area is computed automatically.",
+f4_t:"Team per plot",f4_d:"Invite a worker or technician with a single-use code (48 h). Rights apply to that plot only.",
+f5_t:"Anonymous regional view",f5_d:"Aggregated figures per city, read-only. A city with fewer than 3 farmers is hidden, so nobody can be identified.",
+f6_t:"Administration",f6_d:"Admin role defined by e-mail in server configuration; accounts can be disabled without deleting data.",
+f7_t:"Local AI assistant",f7_d:"An assistant that runs locally (Ollama), without sending your data to an external service.",
+f8_t:"Built-in notifications",f8_d:"A bell with quota, heat and irrigation alerts, translated into the chosen language.",
+c_kicker:"Try it",c_title:"The app's calculation, live.",c_sub:"This is the same formula the server uses. Change the values and see the daily need.",
+c_area:"Area (m²)",c_et0:"Reference evapotranspiration ET₀ (mm/day)",c_kc:"Crop coefficient Kc",c_sys:"Irrigation system",sys_drip:"Drip (0.90)",sys_spr:"Sprinkler (0.75)",sys_sur:"Surface (0.60)",c_flow:"System flow rate (L/h, optional)",
+c_out:"Estimated need",c_unit:"L / day",c_note:"Teaching example with free values. Real Kc values depend on the crop and its stage and must be validated by an agronomist.",dur_t:"Irrigation time ≈",
+s_kicker:"The app",s_title:"An overview, in pictures.",t_dash:"Dashboard",t_irr:"Irrigation",t_plots:"Plots",t_reg:"Regional",t_ar:"Arabic (RTL)",t_mob:"Mobile",s_demo:"Screenshots taken with demo data.",
+cap_dashboard:"The dashboard: today's water, weather, consumption, plot status and recommendations.",cap_irrigation:"The calculation is explained: ET₀, Kc, area and efficiency lead to the net need and the irrigation time.",cap_plots:"The plots, with crop filters, sorting by water need, and joining a plot with a code.",cap_regional:"The regional view: aggregated, anonymous, read-only, with a minimum of 3 farmers.",cap_arabic:"The same dashboard in Arabic, with a true right-to-left layout.",cap_mobile:"Mobile version, with bottom tab navigation.",
+alt_dash:"Nabta Sahara dashboard",alt_dashboard:"Nabta Sahara dashboard",alt_irrigation:"Irrigation page with the detailed calculation",alt_plots:"Plots list",alt_regional:"Anonymous regional view",alt_arabic:"Dashboard in Arabic",alt_mobile:"Mobile version",
+h_kicker:"Under the hood",h_title:"Engineering, not just an interface.",h_sub:"A simple architecture, tested access rules and explicit security choices.",
+h1:"<b>Sessions stored hashed (SHA-256)</b>: they survive restarts and a leak gives no usable token.",h2:"<b>No impersonation:</b> the user identity sent must match the token owner, otherwise 403.",h3:"<b>Per-plot rights:</b> a plot you cannot see returns 404, so its existence is not even revealed.",h4:"<b>Invitation codes:</b> 8 characters, stored hashed, 48 h, single use, limited attempts.",h5:"<b>Privacy:</b> aggregation with a minimum of 3 farmers, applied to the totals as well.",h6:"<b>Secrets out of the repo:</b> passwords and the admin e-mail live in a local, unversioned file.",h7:"<b>Tests:</b> 99 Angular tests, plus Java unit tests for access rules, water estimation, quotas, codes and aggregation.",
+o_title:"What I do not claim",o1:"Kc coefficients are generic FAO-56 references: an agronomist must validate them for local varieties.",o2:"ET₀ comes from weather forecasts, not from a sensor in the field.",o3:"The project is in development; it is not yet a production product.",
+n_kicker:"Roadmap",n_title:"What is done, what is next.",n1_t:"Reliable water",n1_d:"ET₀ × Kc calculation, irrigation time, history.",n2_t:"Quotas and map",n2_d:"Quota alerts, plot drawing.",n3_t:"Team and region",n3_d:"Invitations, roles, regional view, admin.",n4_t:"Coming next",n4_d:"E-mail and WhatsApp notifications, agronomic validation of Kc.",
+z_title:"Let's build something together.",z_sub:"The code is public. I'm open to software development opportunities.",z_contact:"Contact me",z_back:"← Back to portfolio",foot:"Nabta Sahara · case study"},
+
+ar:{skip:"انتقل إلى المحتوى",nav_features:"المزايا",nav_calc:"الحاسبة",nav_screens:"الصور",nav_hood:"تحت الغطاء",nav_next:"المستقبل",
+eyebrow:"دراسة حالة · مشروع شخصي",status:"قيد التطوير",
+lead:"منصة ري ذكية للصحراء المغربية: <b>كم من الماء، ومتى، وكم تبقّى من الحصة</b>، محسوبة من الطقس الحقيقي ومن قطعك الفلاحية.",
+cta_try:"جرّب الحساب",st_lang:"لغات، منها العربية من اليمين إلى اليسار",st_cities:"مدن صحراوية مغطاة",st_tests:"اختبار آلي في واجهة Angular",st_roles:"مستويات وصول (مالك، عامل، تقني، مشرف)",
+p_kicker:"نقطة البداية",p_title:"في الصحراء، كل لتر له قيمة.",p_text:"في السمارة وأقاليم الجنوب، يأتي الماء من الآبار أو الشبكات أو السدود، وغالباً بحصة محدّدة. الري «بالعين» يهدر الماء أو يضرّ المحصول. تحوّل نبتة الصحراء الطقس وخصائص كل قطعة إلى كمية ماء واضحة، وتتابع الاستهلاك مقابل الحصة.",
+a_title:"منهجي",a1:"<b>أرقام قابلة للتفسير.</b> كل حاجة مائية تُظهر معادلتها ومعطياتها.",a2:"<b>لا بيانات مختلقة.</b> لا حساسات وهمية ولا «ماء موفَّر» من خيالي.",a3:"<b>الأمان أولاً.</b> جلسات مشفّرة، وصلاحيات تُفحص في الخادم، وخصوصية محمية.",a4:"<b>مصمَّم للميدان.</b> عربية وفرنسية وإنجليزية، ويعمل على الهاتف.",
+f_kicker:"ماذا تفعل المنصة",f_title:"من الطقس إلى اللتر بالضبط.",f_sub:"مزايا بُنيت واحدة واحدة، وكل منها مرتبطة ببيانات حقيقية.",
+f1_t:"الحاجة المائية (FAO-56)",f1_d:"ET₀ من الطقس × معامل المحصول (Kc) × المساحة ÷ كفاءة النظام. وتُقدَّر مدة السقي انطلاقاً من التدفق.",
+f2_t:"حصة الماء والتنبيهات",f2_d:"حصة شهرية لكل مصدر (بئر، شبكة، سد)، واستهلاك من سجل السقي، وتنبيه عند 85% ثم 100%، مرة واحدة في الشهر.",
+f3_t:"القطع على الخريطة",f3_d:"ارسم حدود القطعة على صور الأقمار الصناعية (Leaflet)، وتُحسب المساحة تلقائياً.",
+f4_t:"فريق لكل قطعة",f4_d:"ادعُ عاملاً أو تقنياً بكود يُستعمل مرة واحدة (48 ساعة). الصلاحيات تخصّ هذه القطعة فقط.",
+f5_t:"لوحة جهوية مجهولة الهوية",f5_d:"أرقام مجمّعة لكل مدينة، للقراءة فقط. المدينة التي فيها أقل من 3 فلاحين تُخفى، فلا يمكن التعرّف على أحد.",
+f6_t:"الإدارة",f6_d:"دور المشرف يُحدَّد بالبريد في إعدادات الخادم، ويمكن تعطيل الحسابات دون حذف أي بيانات.",
+f7_t:"مساعد ذكي محلي",f7_d:"مساعد يعمل محلياً (Ollama) دون إرسال بياناتك إلى خدمة خارجية.",
+f8_t:"إشعارات مدمجة",f8_d:"جرس بتنبيهات الحصة والحرارة والسقي، مترجمة إلى اللغة المختارة.",
+c_kicker:"جرّبها",c_title:"حساب التطبيق، مباشرة.",c_sub:"هذه هي المعادلة نفسها التي يستعملها الخادم. غيّر القيم وشاهد الحاجة اليومية.",
+c_area:"المساحة (م²)",c_et0:"التبخر-نتح المرجعي ET₀ (مم/يوم)",c_kc:"معامل المحصول Kc",c_sys:"نظام الري",sys_drip:"بالتنقيط (0.90)",sys_spr:"بالرش (0.75)",sys_sur:"بالغمر (0.60)",c_flow:"تدفق النظام (ل/ساعة، اختياري)",
+c_out:"الحاجة المقدَّرة",c_unit:"لتر / يوم",c_note:"مثال تعليمي بقيم حرّة. قيم Kc الحقيقية تتوقف على المحصول ومرحلته، ويجب أن يعتمدها مهندس زراعي.",dur_t:"مدة السقي ≈",
+s_kicker:"التطبيق",s_title:"نظرة عامة بالصور.",t_dash:"لوحة القيادة",t_irr:"الري",t_plots:"القطع",t_reg:"الجهوية",t_ar:"العربية (RTL)",t_mob:"الهاتف",s_demo:"الصور مأخوذة ببيانات تجريبية.",
+cap_dashboard:"لوحة القيادة: ماء اليوم، والطقس، والاستهلاك، وحالة القطع، والتوصيات.",cap_irrigation:"الحساب مشروح: ET₀ وKc والمساحة والكفاءة تقود إلى الحاجة الصافية ومدة السقي.",cap_plots:"القطع، مع تصفية حسب المحصول وترتيب حسب الحاجة للماء، والانضمام إلى قطعة بكود.",cap_regional:"اللوحة الجهوية: مجمّعة، مجهولة الهوية، للقراءة فقط، بحدّ أدنى 3 فلاحين.",cap_arabic:"اللوحة نفسها بالعربية، بتخطيط حقيقي من اليمين إلى اليسار.",cap_mobile:"نسخة الهاتف، مع تنقّل بتبويبات في الأسفل.",
+alt_dash:"لوحة قيادة نبتة الصحراء",alt_dashboard:"لوحة قيادة نبتة الصحراء",alt_irrigation:"صفحة الري مع الحساب المفصّل",alt_plots:"قائمة القطع",alt_regional:"اللوحة الجهوية المجهولة الهوية",alt_arabic:"لوحة القيادة بالعربية",alt_mobile:"نسخة الهاتف",
+h_kicker:"تحت الغطاء",h_title:"هندسة، وليس واجهة فقط.",h_sub:"بنية بسيطة، وقواعد وصول مختبَرة، وخيارات أمان صريحة.",
+h1:"<b>جلسات مخزَّنة مشفّرة (SHA-256)</b>: تبقى بعد إعادة التشغيل، وأي تسريب لا يعطي رمزاً صالحاً.",h2:"<b>لا انتحال للهوية:</b> يجب أن تطابق الهوية المرسلة مالك الرمز، وإلا 403.",h3:"<b>صلاحيات لكل قطعة:</b> القطعة التي لا تراها تُرجع 404، فلا يُكشف حتى وجودها.",h4:"<b>أكواد الدعوة:</b> 8 رموز، مخزَّنة مشفّرة، 48 ساعة، استعمال واحد، ومحاولات محدودة.",h5:"<b>الخصوصية:</b> تجميع بحدّ أدنى 3 فلاحين، يُطبَّق على المجاميع أيضاً.",h6:"<b>الأسرار خارج المستودع:</b> كلمات السر وبريد المشرف في ملف محلي غير مُتتبَّع.",h7:"<b>الاختبارات:</b> 99 اختباراً في Angular، واختبارات وحدة بـ Java للصلاحيات وتقدير الماء والحصص والأكواد والتجميع.",
+o_title:"ما لا أدّعيه",o1:"معاملات Kc مراجع عامة من FAO-56، ويجب أن يعتمدها مهندس زراعي للأصناف المحلية.",o2:"ET₀ يأتي من توقعات الطقس، وليس من حساس في الحقل.",o3:"المشروع قيد التطوير، وليس منتجاً جاهزاً للإنتاج بعد.",
+n_kicker:"خارطة الطريق",n_title:"ما أُنجز وما سيأتي.",n1_t:"ماء موثوق",n1_d:"حساب ET₀ × Kc، ومدة السقي، والسجل.",n2_t:"الحصص والخريطة",n2_d:"تنبيهات الحصة، ورسم القطع.",n3_t:"الفريق والجهة",n3_d:"الدعوات، والأدوار، واللوحة الجهوية، والإدارة.",n4_t:"قريباً",n4_d:"إشعارات البريد وواتساب، واعتماد Kc من مهندس زراعي.",
+z_title:"لنبنِ شيئاً معاً.",z_sub:"الكود مفتوح للجميع. أنا منفتح على فرص تطوير البرمجيات.",z_contact:"تواصل معي",z_back:"← العودة إلى البورتفوليو",foot:"نبتة الصحراء · دراسة حالة"}
+};
+
+const $ = (s, r=document) => r.querySelector(s), $$ = (s, r=document) => [...r.querySelectorAll(s)];
+let lang = "fr", shot = "dashboard";
+const saved = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+const save = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+const nf = () => new Intl.NumberFormat(lang === "fr" ? "fr-FR" : "en-US", { maximumFractionDigits: 0 });
+
+function setLang(l) {
+  if (!T[l]) l = "fr";
+  lang = l;
+  const d = document.documentElement;
+  d.lang = l; d.dir = l === "ar" ? "rtl" : "ltr";
+  $$("[data-i18n]").forEach(e => { const v = T[l][e.dataset.i18n]; if (v != null) e.textContent = v; });
+  $$("[data-i18n-html]").forEach(e => { const v = T[l][e.dataset.i18nHtml]; if (v != null) e.innerHTML = v; });
+  $$("[data-alt]").forEach(e => { e.alt = T[l][e.dataset.alt] || ""; });
+  $$("[data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
+  save("lang", l);
+  showShot(shot); calc();
+}
+
+function showShot(name) {
+  shot = name;
+  const img = $("#shotimg");
+  img.src = `nabta-assets/${name}.webp`;
+  img.alt = T[lang]["alt_" + name] || "";
+  img.width = name === "mobile" ? 390 : 1440; img.height = { dashboard: 930, irrigation: 770, plots: 720, regional: 900, arabic: 800, mobile: 844 }[name];
+  $("#shotbox").classList.toggle("mobile", name === "mobile");
+  $("#shotcap").textContent = T[lang]["cap_" + name] || "";
+  $$(".tabs button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.shot === name)));
+}
+
+function calc() {
+  const area = Math.max(0, parseFloat($("#area").value) || 0);
+  const et0 = parseFloat($("#et0").value), kc = parseFloat($("#kc").value), eff = parseFloat($("#sys").value);
+  const flow = parseFloat($("#flow").value) || 0;
+  $("#et0o").textContent = et0.toFixed(1); $("#kco").textContent = kc.toFixed(2);
+  const liters = area * et0 * kc / eff;
+  $("#liters").textContent = nf().format(liters);
+  $("#m3").textContent = (liters / 1000).toLocaleString(lang === "fr" ? "fr-FR" : "en-US", { maximumFractionDigits: 1 });
+  if (flow > 0 && liters > 0) {
+    const min = Math.round(liters / flow * 60), h = Math.floor(min / 60), m = min % 60;
+    $("#dur").innerHTML = `${T[lang].dur_t} <b dir="ltr">${h} h ${String(m).padStart(2, "0")} min</b>`;
+  } else $("#dur").textContent = "";
+}
+
+$$("[data-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+$$(".tabs button").forEach(b => b.addEventListener("click", () => showShot(b.dataset.shot)));
+["area", "et0", "kc", "sys", "flow"].forEach(id => $("#" + id).addEventListener("input", calc));
+
+// theme
+const root = document.documentElement;
+const th = saved("theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+root.dataset.theme = th;
+$("#theme").addEventListener("click", () => { root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark"; save("theme", root.dataset.theme); });
+
+// lightbox
+const lb = $("#lb");
+$("#shotimg").addEventListener("click", e => { $("#lbimg").src = e.target.src; $("#lbimg").alt = e.target.alt; lb.showModal(); });
+lb.addEventListener("click", () => lb.close());
+
+// reveal + counters
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add("in");
+  if (e.target.dataset.count && !reduce) {
+    const end = +e.target.dataset.count, t0 = performance.now();
+    const tick = t => { const p = Math.min(1, (t - t0) / 1200); e.target.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }
+  io.unobserve(e.target);
+}), { threshold: .15 });
+$$(".rv, [data-count]").forEach(e => io.observe(e));
+
+const q = new URLSearchParams(location.search).get("lang");
+setLang(q || saved("lang") || (navigator.language || "fr").slice(0, 2));
+</script>
+</body>
+</html>
